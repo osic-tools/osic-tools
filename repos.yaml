@@ -688,6 +688,10 @@ repos:
   tool: gds3d
   pinned: dc6d965225c9f5ed2a6faefb7ea30665429060fe
   added: '2026-08-04'
+- upstream: ucb-bar/berkeley-softfloat-3
+  fork: osic-tools/berkeley-softfloat-3
+  origin: submodule
+  added: '2026-10-21'
 - upstream: UCSBarchlab/PyRTL
   fork: osic-tools/PyRTL
   origin: pip
