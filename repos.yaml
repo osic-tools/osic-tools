@@ -378,6 +378,12 @@ repos:
   tool: kepler-formal
   pinned: b9918a32ea28227de2475941a54f16b06efb315a
   added: '2026-08-04'
+- upstream: keplertech/naja
+  fork: osic-tools/naja
+  origin: pip
+  tool: najaeda
+  pinned: 0.7.29
+  added: '2026-10-25'
 - upstream: KLayout/klayout
   fork: osic-tools/klayout
   origin: tool_metadata
@@ -415,12 +421,6 @@ repos:
 - upstream: mole99/ota-5t
   fork: osic-tools/sky130_leo_ip__ota5t
   origin: build_script
-  added: '2026-08-04'
-- upstream: najaeda/naja
-  fork: osic-tools/naja
-  origin: pip
-  tool: najaeda
-  pinned: 0.7.29
   added: '2026-08-04'
 - upstream: nanocoh/naja
   fork: osic-tools/naja-nanocoh
