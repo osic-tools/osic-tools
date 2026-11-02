@@ -296,6 +296,12 @@ repos:
   fork: osic-tools/analog-circuit-design
   origin: build_script
   added: '2026-08-04'
+- upstream: iic-jku/chipify
+  fork: osic-tools/chipify
+  origin: pip
+  tool: chipify
+  pinned: 0.2.2
+  added: '2026-11-02'
 - upstream: iic-jku/IHP-Open-PDK
   fork: osic-tools/IHP-Open-PDK
   origin: build_script
@@ -558,12 +564,6 @@ repos:
   tool: xcircuit
   pinned: 9051f4804fe8f6386272085f604c9238e5ac0b05
   added: '2026-08-04'
-- upstream: santihofi/chipify
-  fork: osic-tools/chipify
-  origin: pip
-  tool: chipify
-  pinned: 0.2.2
-  added: '2026-08-04'
 - upstream: sbrunner/jsonschema2md
   fork: osic-tools/jsonschema2md
   origin: pip
@@ -609,10 +609,6 @@ repos:
 - upstream: stineje/charlib
   fork: osic-tools/CharLib
   origin: build_script
-  added: '2026-08-04'
-- upstream: The-OpenROAD-Project/abc
-  fork: osic-tools/or-abc
-  origin: submodule
   added: '2026-08-04'
 - upstream: The-OpenROAD-Project/cudd
   fork: osic-tools/cudd
