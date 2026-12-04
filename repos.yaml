@@ -461,6 +461,10 @@ repos:
   tool: librelane
   pinned: 3.1.0.dev6
   added: '2026-08-04'
+- upstream: llascari/RFdudeSmithChartV2
+  fork: osic-tools/RFdudeSmithChartV2
+  origin: submodule
+  added: '2026-12-04'
 - upstream: marzer/tomlplusplus
   fork: osic-tools/tomlplusplus
   origin: submodule
