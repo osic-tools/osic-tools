@@ -80,10 +80,20 @@ them automatically: a new dependency is worth a look before it is mirrored.
 
 **Job 2 — `sync`** runs `scripts/sync_forks.py`, which fast-forwards each fork's
 default branch to its upstream through the GitHub merge-upstream endpoint. Per
-repo the outcome is `updated`, `current`, `missing`, `diverged`, or `error`; the
-counts and anything needing attention land in the run summary. A fork carrying
-commits upstream does not have is reported as `diverged` and left untouched —
-the sync never rewrites local work.
+repo the outcome is `updated`, `current`, `missing`, `diverged`, `own` (a repo
+of the org itself, such as `ez130-mirror`, skipped), or `error`; the counts and
+anything needing attention land in the run summary. A fork carrying commits
+upstream does not have is reported as `diverged` and left untouched — the sync
+never rewrites local work.
+
+merge-upstream does not carry tags, so the same job then creates every upstream
+tag a fork lacks, as a ref through the git refs API (a fork shares its object
+store with upstream, so no push is needed). Tags named by a `pinned` entry go
+first. At most 400 tags are created per run (`--max-new-tags`), to stay under
+GitHub's write rate limit, so a large backlog is worked off over several
+nights; the summary shows `tags pending`. A fork tag that points elsewhere than
+upstream's is reported as moved and not overwritten. `--no-tags` skips the
+step.
 
 ### Required secret
 

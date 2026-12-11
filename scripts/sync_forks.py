@@ -5,8 +5,18 @@
 """Fast-forward every fork listed in repos.yaml to its upstream.
 
 Uses the GitHub "merge upstream" endpoint, which fast-forwards a fork's
-default branch to the upstream default branch. Only the default branch is
-synced -- that is all the forks were created with.
+default branch to the upstream default branch. Other branches are not
+synced.
+
+Tags are synced separately: merge-upstream does not carry them, and a pin on
+a tag off the default branch (a release branch) would otherwise exist in the
+fork only through the object store it shares with its upstream. Each upstream
+tag the fork lacks is created as a ref through the git refs API, pointing at
+the upstream object, so no git push is needed. Pinned tags go first, across
+all repos, and at most --max-new-tags are created per run to stay under
+GitHub's secondary rate limit for writes; the backlog shrinks run by run.
+A fork tag that points somewhere else than upstream's is reported as moved
+and left alone, like a diverged branch.
 
 Outcomes per repo:
     updated    fast-forwarded to upstream
@@ -14,9 +24,11 @@ Outcomes per repo:
     missing    listed in repos.yaml but not forked into the org yet
     diverged   the fork has commits upstream does not; left untouched
     error      API rejected the request
+    own        a repo of the org itself, not a fork; skipped
 
 Usage:
     sync_forks.py [--repos-yaml repos.yaml] [--dry-run] [--fork-missing]
+                  [--no-tags] [--max-new-tags N]
 
 GITHUB_TOKEN must be able to write to the org's repositories. The default
 GITHUB_TOKEN of an Actions run is scoped to its own repository only, so a PAT
@@ -69,6 +81,22 @@ def request(method: str, path: str, body: dict | None = None) -> tuple[int, dict
         return 0, {"message": str(exc)}
 
 
+def list_tags(repo: str) -> dict[str, str] | None:
+    """Map tag name to the object sha the ref points at, None on error."""
+    # matching-refs is not paginated: it ignores page/per_page and returns
+    # every match in one response (1657 tags for glibc).
+    status, data = request("GET", f"/repos/{repo}/git/matching-refs/tags")
+    if status != 200 or not isinstance(data, list):
+        return None
+    return {ref["ref"].removeprefix("refs/tags/"): ref["object"]["sha"]
+            for ref in data}
+
+
+def is_rate_limited(status: int, data: dict | None) -> bool:
+    msg = ((data or {}).get("message") or "").lower()
+    return status == 429 or (status == 403 and "rate limit" in msg)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--repos-yaml", default="repos.yaml", type=Path)
@@ -77,6 +105,11 @@ def main() -> int:
                     help="create forks for entries that have none yet")
     ap.add_argument("--sleep", type=float, default=0.5,
                     help="pause between API writes (default: 0.5s)")
+    ap.add_argument("--no-tags", action="store_true",
+                    help="skip the tag sync")
+    ap.add_argument("--max-new-tags", type=int, default=400,
+                    help="tags to create per run, pinned ones first "
+                         "(default: 400, under the 500/h write limit)")
     args = ap.parse_args()
 
     doc = yaml.safe_load(args.repos_yaml.read_text()) or {}
@@ -84,8 +117,14 @@ def main() -> int:
     entries = doc.get("repos") or []
 
     counts = {"updated": 0, "current": 0, "missing": 0,
-              "diverged": 0, "error": 0, "forked": 0}
+              "diverged": 0, "error": 0, "forked": 0, "own": 0}
+    tag_counts = {"tags created": 0, "tags pending": 0, "tags moved": 0,
+                  "tag errors": 0}
     problems: list[str] = []
+    # (fork, tag, sha) still to create; pinned ones collected apart so they
+    # are created first whatever the budget.
+    pinned_tags: list[tuple[str, str, str]] = []
+    other_tags: list[tuple[str, str, str]] = []
 
     for entry in entries:
         upstream = entry["upstream"]
@@ -126,7 +165,34 @@ def main() -> int:
             problems.append(f"{fork}: {msg}")
             continue
 
+        if not (data or {}).get("fork"):
+            # The org's own repos (ez130-mirror hosts a release download)
+            # have no upstream; merge-upstream answers them with HTTP 422.
+            log(f"OWN       {fork} (not a fork, nothing to sync)")
+            counts["own"] += 1
+            continue
+
         branch = (data or {}).get("default_branch") or "main"
+
+        if not args.no_tags:
+            up_tags = list_tags(upstream)
+            fork_tags = list_tags(fork)
+            if up_tags is None or fork_tags is None:
+                log(f"ERROR     {fork}: cannot list tags")
+                tag_counts["tag errors"] += 1
+                problems.append(f"{fork}: cannot list tags")
+            else:
+                pin = str(entry.get("pinned") or "")
+                pin_names = {pin, f"v{pin}", pin.removeprefix("v")} if pin else set()
+                for tag, sha in up_tags.items():
+                    have = fork_tags.get(tag)
+                    if have is None:
+                        dest = pinned_tags if tag in pin_names else other_tags
+                        dest.append((fork, tag, sha))
+                    elif have != sha:
+                        tag_counts["tags moved"] += 1
+                        problems.append(f"{fork}: tag {tag} moved upstream, "
+                                        f"fork keeps {have[:12]}")
 
         if args.dry_run:
             log(f"WOULD SYNC {fork} ({branch}) <- {upstream}")
@@ -161,6 +227,41 @@ def main() -> int:
             counts["error"] += 1
             problems.append(f"{fork}: HTTP {status} {msg}")
         time.sleep(args.sleep)
+
+    todo = pinned_tags + other_tags
+    if todo:
+        log("")
+        log(f"--- tags: {len(todo)} missing in forks "
+            f"({len(pinned_tags)} pinned) ---")
+    budget = 0 if args.dry_run else max(args.max_new_tags, 0)
+    for i, (fork, tag, sha) in enumerate(todo):
+        if budget == 0:
+            tag_counts["tags pending"] = len(todo) - i
+            break
+        status, data = request("POST", f"/repos/{fork}/git/refs",
+                               {"ref": f"refs/tags/{tag}", "sha": sha})
+        if status == 201:
+            log(f"TAGGED    {fork} {tag}")
+            tag_counts["tags created"] += 1
+            budget -= 1
+        elif is_rate_limited(status, data):
+            log("RATE LIMITED creating tags; the rest waits for the next run")
+            tag_counts["tags pending"] = len(todo) - i
+            break
+        else:
+            # Not fatal for the run: one odd tag (pointing at a tree, say)
+            # must not block the branch sync every night.
+            msg = (data or {}).get("message", "")
+            log(f"ERROR     {fork} tag {tag}: HTTP {status} {msg}")
+            tag_counts["tag errors"] += 1
+            problems.append(f"{fork}: tag {tag}: HTTP {status} {msg}")
+            budget -= 1
+        time.sleep(max(args.sleep, 1.0))
+    if args.dry_run and todo:
+        tag_counts["tags pending"] = len(todo)
+        for fork, tag, _ in pinned_tags:
+            log(f"WOULD TAG {fork} {tag} (pinned)")
+    counts.update(tag_counts)
 
     log("")
     log("--- summary ---")
