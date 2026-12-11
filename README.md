@@ -48,9 +48,10 @@ Two hand-maintained keys are preserved across regeneration:
 - **`fork_name_overrides`** — where two upstreams would want the same name in
   the org. `The-OpenROAD-Project/abc` and `YosysHQ/abc` are different projects,
   so they become `or-abc` and `yosys-abc`; OpenROAD-flow-scripts pins its own
-  yosys fork, which becomes `orfs-yosys`; and kepler-formal builds against
-  `nanocoh/naja`, a fork of the `najaeda/naja` the pip package ships from, so
-  it becomes `naja-nanocoh`.
+  yosys fork, which becomes `orfs-yosys`; uhdm2rtlil pins `alainmarcel/yosys`
+  as a submodule, which becomes `alainmarcel-yosys`; and kepler-formal builds
+  against `nanocoh/naja`, a fork of the `keplertech/naja` the pip package ships
+  from, so it becomes `naja-nanocoh`.
 - **`pip_sources`** — the scripts whose `pip install` lines are scanned for EDA
   tools. Only `install_eda.sh`; the base image's `70_install_from_pip.sh`
   installs the scientific/support stack (numpy, matplotlib, jupyter, ...),
