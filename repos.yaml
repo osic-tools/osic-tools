@@ -39,6 +39,16 @@ pip_repo_overrides:
   pyopus: ''
   qutip: qutip/qutip
 repos:
+- upstream: aionhw/xezim
+  fork: osic-tools/xezim
+  origin: tool_metadata
+  tool: xezim
+  pinned: 0.11.7
+  added: '2026-12-13'
+- upstream: alainmarcel/yosys
+  fork: osic-tools/alainmarcel-yosys
+  origin: submodule
+  added: '2026-12-13'
 - upstream: amaranth-lang/amaranth
   fork: osic-tools/amaranth
   origin: pip
@@ -69,7 +79,7 @@ repos:
   fork: osic-tools/OpenVAF
   origin: tool_metadata
   tool: openvaf
-  pinned: aec936732691cd9e5e2cbe371547f6ab718b933f
+  pinned: cdade27062f1c5f77024698001614827b73842cd
   added: '2026-08-04'
 - upstream: AsFigo/svck
   fork: osic-tools/svck
@@ -81,7 +91,7 @@ repos:
   fork: osic-tools/uv
   origin: tool_metadata
   tool: uv
-  pinned: 0.13.9
+  pinned: 0.13.15
   added: '2026-08-04'
 - upstream: audemard/glucose
   fork: osic-tools/glucose
@@ -91,7 +101,7 @@ repos:
   fork: osic-tools/palace
   origin: tool_metadata
   tool: palace
-  pinned: be4b5d36ffe77933d4dbf86209d2bf21a2059fe3
+  pinned: 913745acd575bc7af72f2883e52e8fe3b3a5c057
   added: '2026-08-04'
 - upstream: Ayoubbelguellaoui/CDC
   fork: osic-tools/CDC
@@ -99,12 +109,6 @@ repos:
   tool: opencdc
   pinned: 2dd20e23e5931c0a22b6b61900f345578c389c70
   added: '2026-10-15'
-- upstream: Ayoubbelguellaoui/ics55_klayout_drc
-  fork: osic-tools/ics55_klayout_drc
-  origin: tool_metadata
-  tool: ics55_klayout_drc
-  pinned: e084bab316af8626f4ce48512106804142f12d94
-  added: '2026-12-12'
 - upstream: bazelbuild/bazel
   fork: osic-tools/bazel
   origin: build_script
@@ -119,21 +123,33 @@ repos:
   tool: schemdraw
   pinned: '0.23'
   added: '2026-08-04'
+- upstream: CedarEDA/CMC.jl
+  fork: osic-tools/CMC.jl
+  origin: tool_metadata
+  tool: cmc-jl
+  pinned: 548cc7aec3fabcc6765b38eaa8ecef1b2630607a
+  added: '2026-12-13'
 - upstream: chipsalliance/Surelog
   fork: osic-tools/Surelog
   origin: tool_metadata
   tool: surelog
-  pinned: v1.90
+  pinned: v2.0
   added: '2026-08-04'
 - upstream: chipsalliance/UHDM
   fork: osic-tools/UHDM
   origin: submodule
   added: '2026-08-04'
+- upstream: chipsalliance/uhdm2rtlil
+  fork: osic-tools/uhdm2rtlil
+  origin: tool_metadata
+  tool: checkrtl-yosys-plugin
+  pinned: b42f2355ba970da1e38bed10aa2e08547a2ac85b
+  added: '2026-12-13'
 - upstream: chipsalliance/verible
   fork: osic-tools/verible
   origin: tool_metadata
   tool: verible
-  pinned: v0.0-4302-gc6b29d62
+  pinned: v0.0-4318-g18044dc8
   added: '2026-08-04'
 - upstream: ckdur/adpll_gen
   fork: osic-tools/adpll_gen
@@ -143,7 +159,7 @@ repos:
   fork: osic-tools/icsprout55-openpdk
   origin: tool_metadata
   tool: ics55_openpdk
-  pinned: efc7dfd61023f27cd3778f0dd7b19b63aa7bb17e
+  pinned: d8581c2ee916be131ab5535126c98002a7fe877b
   added: '2026-11-24'
 - upstream: cocotb/cocotb
   fork: osic-tools/cocotb
@@ -175,6 +191,12 @@ repos:
   tool: ngspice
   pinned: ngspice-47
   added: '2026-08-04'
+- upstream: dolfinus/setuptools-git-versioning
+  fork: osic-tools/setuptools-git-versioning
+  origin: pip
+  tool: setuptools-git-versioning
+  pinned: 3.2.2
+  added: '2026-12-13'
 - upstream: dreoilin/pygmid
   fork: osic-tools/pygmid
   origin: pip
@@ -233,7 +255,7 @@ repos:
   fork: osic-tools/ghdl
   origin: tool_metadata
   tool: ghdl
-  pinned: ae12eeebc23e7c210b6a2fd638e86eda096f7fb0
+  pinned: d4176e3e300f3644bfb403fddd1b096ce8d705b4
   added: '2026-08-04'
 - upstream: ghdl/ghdl-yosys-plugin
   fork: osic-tools/ghdl-yosys-plugin
@@ -289,7 +311,7 @@ repos:
   fork: osic-tools/Door
   origin: tool_metadata
   tool: door
-  pinned: 7be9ff60d538dbd07ac89c93b0e0ff3520a2e93b
+  pinned: 8c4f9918ddcde3806a58a5c6dd1c3ff81e224661
   added: '2026-11-24'
 - upstream: IHP-GmbH/pycell4klayout-api
   fork: osic-tools/pycell4klayout-api
@@ -338,32 +360,32 @@ repos:
 - upstream: iic-jku/kpex
   fork: osic-tools/kpex
   origin: pip
-  tool: klayout-pex
-  pinned: 0.11.1
+  tool: kpex
+  pinned: 0.15.0
   added: '2026-11-24'
 - upstream: iic-jku/kpex-plugin-elmer
   fork: osic-tools/kpex-plugin-elmer
   origin: pip
-  tool: klayout-pex-plugin-elmer
-  pinned: 0.2.0
+  tool: kpex-plugin-elmer
+  pinned: 0.3.1
   added: '2026-11-24'
 - upstream: iic-jku/kpex-plugin-gmsh
   fork: osic-tools/kpex-plugin-gmsh
   origin: pip
-  tool: klayout-pex-plugin-gmsh
-  pinned: 0.2.0
+  tool: kpex-plugin-gmsh
+  pinned: 0.3.1
   added: '2026-11-24'
 - upstream: iic-jku/kpex-plugin-kqcircuits
   fork: osic-tools/kpex-plugin-kqcircuits
   origin: pip
-  tool: klayout-pex-plugin-kqcircuits
-  pinned: 0.1.1
+  tool: kpex-plugin-kqcircuits
+  pinned: 0.4.0
   added: '2026-11-24'
 - upstream: iic-jku/kpex-plugin-palace
   fork: osic-tools/kpex-plugin-palace
   origin: pip
-  tool: klayout-pex-plugin-palace
-  pinned: 0.2.0
+  tool: kpex-plugin-palace
+  pinned: 0.4.1
   added: '2026-11-24'
 - upstream: iic-jku/LinAlgebra
   fork: osic-tools/LinAlgebra
@@ -405,7 +427,7 @@ repos:
   fork: osic-tools/KQCircuits
   origin: tool_metadata
   tool: kqcircuits
-  pinned: b3ed0cebfe5d5922f3484aabd32aed452b8433ea
+  pinned: d77850f6fdeda0cc77ed643f7608c7a335813903
   added: '2026-11-24'
 - upstream: jarro2783/cxxopts
   fork: osic-tools/cxxopts
@@ -430,19 +452,19 @@ repos:
   fork: osic-tools/kepler-formal
   origin: tool_metadata
   tool: kepler-formal
-  pinned: 38a26b8daac08f581c79a154d3eb817432248d48
+  pinned: 64864fb53c5154b6425720de399a1a4c59d5a7a0
   added: '2026-08-04'
 - upstream: keplertech/naja
   fork: osic-tools/naja
   origin: pip
   tool: najaeda
-  pinned: 0.8.0
+  pinned: 0.8.5
   added: '2026-10-25'
 - upstream: KLayout/klayout
   fork: osic-tools/klayout
   origin: tool_metadata
   tool: klayout
-  pinned: v0.30.14
+  pinned: v0.30.14-1
   added: '2026-08-04'
 - upstream: koendv/hyp2mat
   fork: osic-tools/hyp2mat
@@ -462,7 +484,7 @@ repos:
   fork: osic-tools/librelane
   origin: pip
   tool: librelane
-  pinned: 3.1.0.dev6
+  pinned: 3.1.0.dev8
   added: '2026-08-04'
 - upstream: llascari/RFdudeSmithChartV2
   fork: osic-tools/RFdudeSmithChartV2
@@ -480,7 +502,7 @@ repos:
   fork: osic-tools/slang
   origin: tool_metadata
   tool: slang
-  pinned: 87e38f8cc678c3d0a21a437b479e262c134b6bbe
+  pinned: 826ffead324eaef678fe9c1f6057570160cdf8e0
   added: '2026-08-04'
 - upstream: mole99/ota-5t
   fork: osic-tools/sky130_leo_ip__ota5t
@@ -534,8 +556,14 @@ repos:
   fork: osic-tools/icsprout55-pdk
   origin: tool_metadata
   tool: ics55_pdk
-  pinned: 10054695f86cf26a96ea8aba69f7ec414afde593
+  pinned: daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e
   added: '2026-11-24'
+- upstream: OpenSUSI/TR-1um
+  fork: osic-tools/TR-1um
+  origin: tool_metadata
+  tool: tr1um_pdk
+  pinned: 8b6256e69ba39d26ac042ab1aa810c9955b7ce84
+  added: '2026-12-13'
 - upstream: osic-tools/ez130-mirror
   fork: osic-tools/ez130-mirror
   origin: build_script
@@ -548,7 +576,7 @@ repos:
   fork: osic-tools/sv-elab
   origin: tool_metadata
   tool: slang-yosys-plugin
-  pinned: fc131711d4e88035f5af0a28fa25b6c7fae2380e
+  pinned: 14669eadab045dd8044d36173311475edf9f67d7
   added: '2026-08-04'
 - upstream: pulp-platform/bender
   fork: osic-tools/bender
@@ -582,7 +610,7 @@ repos:
   fork: osic-tools/qucs_s
   origin: tool_metadata
   tool: qucs-s
-  pinned: 26.1.1
+  pinned: 26.2.0
   added: '2026-08-04'
 - upstream: ra3xdh/qucsator_rf
   fork: osic-tools/qucsator_rf
@@ -592,13 +620,13 @@ repos:
   fork: osic-tools/riscv-gnu-toolchain
   origin: tool_metadata
   tool: riscv-gnu-toolchain
-  pinned: 2026.10.29
+  pinned: 2026.12.08
   added: '2026-08-04'
 - upstream: riscv-software-src/riscv-isa-sim
   fork: osic-tools/riscv-isa-sim
   origin: tool_metadata
   tool: spike
-  pinned: 982f078e65ab52d5d9a91248c2178f5399df7783
+  pinned: 6e069e9faefe19a68502cc884e8414513fbd0a98
   added: '2026-08-04'
 - upstream: riscv-software-src/riscv-pk
   fork: osic-tools/riscv-pk
@@ -620,19 +648,19 @@ repos:
   fork: osic-tools/magic
   origin: tool_metadata
   tool: magic
-  pinned: 8.3.706
+  pinned: 8.3.715
   added: '2026-08-04'
 - upstream: rtimothyedwards/netgen
   fork: osic-tools/netgen
   origin: tool_metadata
   tool: netgen
-  pinned: 1.5.332
+  pinned: 1.5.336
   added: '2026-08-04'
 - upstream: RTimothyEdwards/open_pdks
   fork: osic-tools/open-pdks
   origin: tool_metadata
   tool: open_pdks
-  pinned: 1689ac3f2dc763876eaf967227c7dfe831b031ae
+  pinned: 18519922fbe66f4bb44388c662ab9bb1daa19f53
   added: '2026-08-04'
 - upstream: RTimothyEdwards/qflow
   fork: osic-tools/qflow
@@ -656,25 +684,25 @@ repos:
   fork: osic-tools/scikit-rf
   origin: pip
   tool: scikit-rf
-  pinned: 2.2.0
+  pinned: 2.3.0
   added: '2026-08-04'
 - upstream: siliconcompiler/siliconcompiler
   fork: osic-tools/siliconcompiler
   origin: pip
   tool: siliconcompiler
-  pinned: 0.39.0
+  pinned: 0.39.1
   added: '2026-08-04'
 - upstream: SRI-CSL/yices2
   fork: osic-tools/yices2
   origin: tool_metadata
   tool: yices2
-  pinned: 821be75e3a818a1e5f006665f7fbd978c10949b3
+  pinned: cd05ca56837aed1325b1b3b56f023c0ef0b442f8
   added: '2026-08-04'
 - upstream: StefanSchippers/xschem
   fork: osic-tools/xschem
   origin: tool_metadata
   tool: xschem
-  pinned: f36d748b25c2892bd2ad7629c016984a08441e1f
+  pinned: 6742dd75cc3058c0e22d4c861f24b4e5d1f4a1cf
   added: '2026-08-04'
 - upstream: StefanSchippers/xschem-gaw
   fork: osic-tools/xschem-gaw
@@ -686,7 +714,7 @@ repos:
   fork: osic-tools/iverilog
   origin: tool_metadata
   tool: iverilog
-  pinned: 587c033991b76b38e78f62803453f24dc7eef304
+  pinned: 8e688c340b0445c7d3bb6142242018b9755abcd5
   added: '2026-08-04'
 - upstream: stineje/charlib
   fork: osic-tools/CharLib
@@ -706,7 +734,7 @@ repos:
   fork: osic-tools/asap7sc7p5t_28
   origin: tool_metadata
   tool: asap7sc7p5t_28
-  pinned: e5bd25da72cd297b8c0ec6f77600e0cbaa1124d0
+  pinned: 97f13d43256d3c43e76688d90e6d4f708669351c
   added: '2026-11-24'
 - upstream: The-OpenROAD-Project/cudd
   fork: osic-tools/cudd
@@ -727,7 +755,7 @@ repos:
   origin: build_script
   added: '2026-08-04'
   tool: openroad-flow-scripts
-  pinned: 82ac25be57125cc724388ef89f01ce65f9ba3dcc
+  pinned: 26f18dd9805d73d3cf9a69052d34e8f5e834a467
 - upstream: The-OpenROAD-Project/OpenSTA
   fork: osic-tools/OpenSTA
   origin: submodule
@@ -772,7 +800,7 @@ repos:
   fork: osic-tools/openEMS-Project
   origin: tool_metadata
   tool: openems
-  pinned: f1d021db79acbd644ebcc899247bec72d0f55f9d
+  pinned: 6290cef69450b7624499362012de4c22c0ebb471
   added: '2026-08-04'
 - upstream: thliebig/QCSXCAD
   fork: osic-tools/QCSXCAD
@@ -826,7 +854,7 @@ repos:
   fork: osic-tools/setupEM
   origin: pip
   tool: setupEM
-  pinned: 0.19.1
+  pinned: 0.24.0
   added: '2026-08-04'
 - upstream: Xyce/Xyce
   fork: osic-tools/Xyce
@@ -848,7 +876,7 @@ repos:
   fork: osic-tools/icestorm
   origin: tool_metadata
   tool: icestorm
-  pinned: 00da9c3e6ceff056248e3451dd6fd3210d6ceec9
+  pinned: 0aaef0e64f93bf75dde30946e2cf13fe5f73449b
   added: '2026-08-04'
 - upstream: YosysHQ/mcy
   fork: osic-tools/mcy
@@ -860,7 +888,7 @@ repos:
   fork: osic-tools/nextpnr
   origin: tool_metadata
   tool: nextpnr
-  pinned: 15b77f5f42e86b915820261533817de1e902095d
+  pinned: 37888f6a2172f62e36697a886263e3ec82ff42e3
   added: '2026-08-04'
 - upstream: YosysHQ/nextpnr-tests
   fork: osic-tools/nextpnr-tests
@@ -870,7 +898,7 @@ repos:
   fork: osic-tools/prjtrellis
   origin: tool_metadata
   tool: prjtrellis
-  pinned: 2d12005ab9703ff60603d7ae91dca254939e671f
+  pinned: 2b85dc46e8a2fee99b267fca49b2b617f1e6df5f
   added: '2026-08-26'
 - upstream: YosysHQ/prjtrellis-db
   fork: osic-tools/prjtrellis-db
