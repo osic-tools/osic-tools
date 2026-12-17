@@ -760,6 +760,10 @@ repos:
   fork: osic-tools/OpenSTA
   origin: submodule
   added: '2026-08-04'
+- upstream: The-OpenROAD-Project/YAP
+  fork: osic-tools/YAP
+  origin: submodule
+  added: '2026-12-17'
 - upstream: The-OpenROAD-Project/yosys
   fork: osic-tools/orfs-yosys
   origin: submodule
